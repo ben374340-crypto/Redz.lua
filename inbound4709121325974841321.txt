@@ -1,0 +1,108 @@
+-- SIMPLE REDZ FAKE HUB by ChatGPT
+-- Không mã hóa – dễ chỉnh sửa
+
+local UI = loadstring(game:HttpGet("https://raw.githubusercontent.com/UI-Libraries/venyx/main/source.lua"))()
+
+local win = UI.new("Redz X Fake | Simple Hub", 4483362450)
+
+--// PAGE
+local main = win:addPage("Main", 4483362450)
+local auto = main:addSection("Auto Functions")
+
+local misc = win:addPage("Misc", 4483362450)
+local other = misc:addSection("Extras")
+
+local set = win:addPage("Settings", 4483362450)
+local s1 = set:addSection("UI")
+
+--// AUTO FARM LEVEL (ĐƠN GIẢN)
+local autofarm = false
+auto:addToggle("Auto Farm Level", false, function(v)
+    autofarm = v
+end)
+
+task.spawn(function()
+    while task.wait(0.2) do
+        if autofarm then
+            local plr = game.Players.LocalPlayer
+            local char = plr.Character
+            if not char or not char:FindFirstChild("HumanoidRootPart") then continue end
+
+            local root = char.HumanoidRootPart
+            local closest = nil
+            local nearestDist = 999999
+
+            -- Adjust path to your game's enemy container
+            local enemies = game.Workspace:FindFirstChild("Enemies") or game.Workspace
+
+            for _, v in pairs(enemies:GetChildren()) do
+                if v:FindFirstChild("HumanoidRootPart") and v:FindFirstChild("Humanoid") then
+                    local dist = (root.Position - v.HumanoidRootPart.Position).Magnitude
+                    if dist < nearestDist then
+                        nearestDist = dist
+                        closest = v
+                    end
+                end
+            end
+
+            if closest then
+                root.CFrame = closest.HumanoidRootPart.CFrame * CFrame.new(0, 5, 5)
+                if closest:FindFirstChild("Humanoid") then
+                    closest.Humanoid.Health = 0
+                end
+            end
+        end
+    end
+end)
+
+--// AUTO LỤM TRÁI CÂY
+local autofruit = false
+other:addToggle("Auto Collect Fruit", false, function(v)
+    autofruit = v
+end)
+
+task.spawn(function()
+    while task.wait(1) do
+        if autofruit then
+            for _, v in pairs(game.Workspace:GetChildren()) do
+                if v:IsA("Tool") and v:FindFirstChild("Handle") then
+                    local hrp = game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+                    if hrp then
+                        hrp.CFrame = v.Handle.CFrame
+                    end
+                end
+            end
+        end
+    end
+end)
+
+--// AUTO LỤM RƯƠNG
+local autochest = false
+other:addToggle("Auto Collect Chest", false, function(v)
+    autochest = v
+end)
+
+task.spawn(function()
+    while task.wait(1) do
+        if autochest then
+            for _, v in pairs(game.Workspace:GetDescendants()) do
+                if v.Name:lower():find("chest") and v:IsA("Model") then
+                    local hrp = game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+                    if hrp and v:FindFirstChild("HumanoidRootPart") then
+                        hrp.CFrame = v.HumanoidRootPart.CFrame
+                        task.wait(0.2)
+                    end
+                end
+            end
+        end
+    end
+end)
+
+--// UI KEYBIND
+s1:addKeybind("RightShift Toggle", Enum.KeyCode.RightShift, function()
+    UI:toggle()
+end)
+
+UI:SelectPage(main, true)
+
+-- LƯU Ý: Script này chỉ là ví dụ "fake hub" dành cho học tập. Không khuyến khích sử dụng để vi phạm ToS.
